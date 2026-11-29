@@ -98,6 +98,14 @@ button {
 
 button:hover { border-color: #555; }
 
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  border-color: #999;
+}
+
+.pgroup.off { opacity: 0.4; }
+
 button.active {
   background: #222;
   color: #fff;
@@ -157,10 +165,13 @@ svg { display: block; width: 100%; height: auto; }
       <button id="btn-occlude">occlude: off</button>
       <button id="btn-invert">invert: off</button>
       <button id="btn-drift">drift: off</button>
+      <button id="btn-repeat">repeat: off</button>
+      <button id="btn-video">video: off</button>
       <button id="btn-reseed">reseed</button>
       <button id="btn-reset">reset</button>
       <button id="btn-link">copy link</button>
       <button id="btn-svg">export svg</button>
+      <button id="btn-mp4">export mp4</button>
     </div>
     <div id="canvas-wrap"><svg id="svg"></svg></div>
     <div id="status"></div>
@@ -169,7 +180,9 @@ svg { display: block; width: 100%; height: auto; }
 
 <div id="legend">After <a href="https://turtletoy.net/turtle/65cb465053" target="_blank" rel="noopener">way wavy way</a> by ge1doot — a stack of horizontal lines, each one pushed off its baseline by a shared 2D noise field. The lines are close enough together that their overlap, not any single line, is what draws the form.
 Every number below feeds one generator; the SVG on screen <em>is</em> the export, so what you tune is what you plot. State lives in the URL — <em>copy link</em> hands someone the exact drawing.
-The <em>celeste</em> group adds a second layer: two ranks of a sine wave detuned against each other, after the organ stop of the same name. The detune is in cents and acts on the rate down the stack, so where the ranks fall out of phase the lines cancel to unison and a node prints as a line of stillness across the drawing. <em>drift</em> hands the detune to the noise field, so the ranks open out and close again.</div>
+The <em>celeste</em> group adds a second layer: two ranks of a sine wave detuned against each other, after the organ stop of the same name. The detune is in cents and acts on the rate down the stack, so where the ranks fall out of phase the lines cancel to unison and a node prints as a line of stillness across the drawing. <em>drift</em> hands the detune to the noise field, so the ranks open out and close again.
+<em>repeat</em> trades the displacement field for a stack that cannot cross: each line sits a positive gap below the last, with the noise deciding only how a band of <em>lines/rep</em> lines shares out its height. That height is fixed, so the band tiles down the page as an exact copy, and <em>contrast</em> sets how hard its lines bunch and spread.
+<em>video</em> crops to a single band and steps through it one line per frame, each frame measured from the next line down, so the bunching rolls up through the frame like swell. After <em>lines/rep</em> frames the band is back where it started, so the loop closes exactly.</div>
 
 <script>
 // ─── Parameter schema ─────────────────────────────────────────────────────────
@@ -197,6 +210,18 @@ const PARAMS = [
   { group: 'celeste', id: 'celPeriod', label: 'lines/cyc', min: 2,   max: 64,   step: 0.5,   value: 8 },
   { group: 'celeste', id: 'celDetune', label: 'detune ¢',  min: 0,   max: 1200, step: 1,     value: 14 },
 
+  // Only read with `repeat` on. The band of `period` lines is tiled down the
+  // page as an exact copy, every `period · spacing` mm; `contrast` sets how
+  // hard the lines inside the band bunch and spread.
+  { group: 'repeat', id: 'period',   label: 'lines/rep', min: 1,   max: 300,  step: 1,     value: 24 },
+  { group: 'repeat', id: 'contrast', label: 'contrast',  min: 0,   max: 12,   step: 0.1,   value: 3 },
+
+  // Only read with `repeat` and `video` on. The frame is one band tall, and the
+  // loop is one band long: `period` frames, one line per frame.
+  { group: 'video',  id: 'fps',      label: 'fps',       min: 1,   max: 60,   step: 1,     value: 12 },
+  { group: 'video',  id: 'videoPx',  label: 'width px',  min: 240, max: 3840, step: 2,     value: 1080 },
+  { group: 'video',  id: 'loops',    label: 'loops',     min: 1,   max: 20,   step: 1,     value: 1 },
+
   { group: 'ink',   id: 'weight',    label: 'weight mm', min: 0.05,  max: 4,    step: 0.05,  value: 0.4 },
   { group: 'ink',   id: 'opacity',   label: 'opacity',   min: 0.02,  max: 1,    step: 0.01,  value: 0.33 },
 
@@ -214,7 +239,34 @@ const TOGGLES = [
   // Hand the detune over to the noise field, so the two ranks drift apart and
   // return to unison instead of holding a fixed interval.
   { id: 'drift',   value: false, btn: 'btn-drift',   label: 'drift' },
+  // Swap the displacement field for a stack built from positive gaps, so lines
+  // never cross and a band of them can tile exactly. See buildStack().
+  { id: 'repeat',  value: false, btn: 'btn-repeat',  label: 'repeat' },
+  // Animate the band: see the Video section.
+  { id: 'video',   value: false, btn: 'btn-video',   label: 'video' },
 ];
+
+const videoOn = c => c.repeat && c.video;
+
+// Controls that mean nothing in the current mode are disabled, not hidden, so
+// the panel keeps its shape when the mode flips.
+const GROUP_DISABLED = {
+  celeste: c => c.repeat,   // per-line phase would cross lines; off for now
+  repeat:  c => !c.repeat,
+  video:   c => !videoOn(c),
+};
+// In video the frame is one band: its height is the band, its line count is
+// the period, and every frame is re-anchored so the shared undulation cancels.
+const PARAM_DISABLED = {
+  lines:     videoOn,
+  amplitude: videoOn,
+  height:    videoOn,
+};
+const TOGGLE_DISABLED = {
+  occlude: c => c.repeat,   // lines that never cross hide nothing
+  drift:   c => c.repeat,   // drift only drives the celeste
+  video:   c => !c.repeat,  // the loop is the repeat
+};
 
 const PARAM_BY_ID = Object.fromEntries(PARAMS.map(p => [p.id, p]));
 
@@ -255,6 +307,20 @@ const PRESETS = {
   'still lines':{ lines: 260, samples: 300, spacing: 0.5, amplitude: 60, scaleX: 0.008,
                   scaleY: 0.006, celAmp: 20, celCycles: 4, celPeriod: 7, celDetune: 220,
                   drift: true, weight: 0.3, opacity: 0.5 },
+
+  // Repeat mode: a 30-line band of bunched strata, tiled 8 times.
+  'strata':     { repeat: true, lines: 240, samples: 300, spacing: 0.7, amplitude: 40,
+                  period: 30, contrast: 4, scaleX: 0.01, scaleY: 0.05, octaves: 3,
+                  weight: 0.3, opacity: 0.8 },
+  // Finer, harder-bunched band with warp folding the weights sideways.
+  'grain':      { repeat: true, lines: 400, samples: 320, spacing: 0.45, amplitude: 20,
+                  period: 80, contrast: 7, scaleX: 0.02, scaleY: 0.03, octaves: 4,
+                  warp: 40, weight: 0.2, opacity: 0.6 },
+  // Video: a 16:9 band of 60 lines, smooth enough down the stack (two cells,
+  // two octaves) that the bunches roll rather than flicker. 5 s at 12 fps.
+  'swell':      { repeat: true, video: true, width: 128, period: 60, spacing: 1.2,
+                  contrast: 3, scaleX: 0.015, scaleY: 0.04, octaves: 2,
+                  weight: 0.35, opacity: 0.9, fps: 12 },
 };
 
 const cfg = defaultCfg();
@@ -295,28 +361,41 @@ class Noise {
     return (i & 2) === 0 ? -v : v;
   }
 
-  noise2d(x2d, y2d) {
+  /**
+   * `py`, when given, wraps the y lattice every `py` cells so the field
+   * repeats exactly in y. The lattice index is wrapped before it is masked to
+   * the table, so the period holds even when it is wider than the table.
+   */
+  noise2d(x2d, y2d, py) {
     const X = Math.floor(x2d) & 255;
-    const Y = Math.floor(y2d) & 255;
+    let Y = Math.floor(y2d), Y1;
+    if (py) {
+      Y = ((Y % py) + py) % py;
+      Y1 = ((Y + 1) % py) & 255;
+      Y &= 255;
+    } else {
+      Y &= 255;
+      Y1 = Y + 1;
+    }
     const x = x2d - Math.floor(x2d);
     const y = y2d - Math.floor(y2d);
     const fx = (3 - 2 * x) * x * x;   // smoothstep
     const fy = (3 - 2 * y) * y * y;
-    const p0 = this.p[X] + Y;
-    const p1 = this.p[X + 1] + Y;
+    const pa = this.p[X], pb = this.p[X + 1];
     return this.lerp(
       fy,
-      this.lerp(fx, this.grad2d(this.p[p0], x, y), this.grad2d(this.p[p1], x - 1, y)),
-      this.lerp(fx, this.grad2d(this.p[p0 + 1], x, y - 1), this.grad2d(this.p[p1 + 1], x - 1, y - 1))
+      this.lerp(fx, this.grad2d(this.p[pa + Y], x, y), this.grad2d(this.p[pb + Y], x - 1, y)),
+      this.lerp(fx, this.grad2d(this.p[pa + Y1], x, y - 1), this.grad2d(this.p[pb + Y1], x - 1, y - 1))
     );
   }
 
-  /** Fractal sum, normalized to roughly [0, 1]. */
-  noise(x, y) {
+  /** Fractal sum, normalized to roughly [0, 1]. `py`: optional y period, in base-octave cells. */
+  noise(x, y, py) {
     let e = 1, k = 1, s = 0;
     for (let i = 0; i < this.octaves; ++i) {
       e *= 0.5;
-      s += e * (1 + this.noise2d(k * x, k * y)) / 2;
+      // Octave k samples at k·y, so its period in lattice cells is k·py.
+      s += e * (1 + this.noise2d(k * x, k * y, py ? py * k : 0)) / 2;
       k *= 2;
     }
     return s / this.norm;
@@ -425,6 +504,91 @@ function buildField(c) {
   return { xrows, rows, S };
 }
 
+// ─── Stack (repeat mode) ──────────────────────────────────────────────────────
+// buildField displaces every line on its own, so neighbours cross wherever the
+// noise changes between them by more than `spacing` — at the defaults, almost
+// everywhere. Nothing short of clamping amplitude stops that, so repeat mode
+// uses a different construction in which crossing is impossible:
+//
+//   y_{i+1}(x) = y_i(x) + g_i(x),   g_i(x) > 0
+//
+// The gaps come from noise weights w_k(x) = exp(contrast·(n − 0.5)), periodic
+// over a band of K lines, normalized so each band sums to P = K·spacing:
+//
+//   g_i(x) = P · w_{i mod K}(x) / Σ_k w_k(x)
+//
+// Every column of K gaps then adds to exactly P, so line i+K is line i moved
+// down by P at every x: the band tiles rigidly, with no seam. The noise only
+// decides how each band's height is shared out among its lines.
+//
+// The band itself is periodic because the weight noise wraps its y lattice
+// every L cells and the band's K lines are spread across exactly those L.
+
+const MIN_GAP = 0.01;  // mm; a non-positive spacing would collapse the stack
+
+function buildStack(c) {
+  const N = Math.max(1, Math.round(c.lines));
+  const S = Math.max(2, Math.round(c.samples));
+  const K = Math.max(1, Math.round(c.period));
+  const oct = Math.round(c.octaves);
+  const field = new Noise(c.seed, oct);
+  const warpField = c.warp > 0 ? new Noise(c.seed + 7919, oct) : null;
+  // A separate field for the shared undulation, so it isn't correlated with
+  // the weights through the table.
+  const topField = new Noise(c.seed + 31337, oct);
+
+  // scaleY becomes L/K, rounded so a band spans a whole number of cells.
+  const L = Math.max(1, Math.round(K * c.scaleY));
+  const gap = Math.max(MIN_GAP, Math.abs(c.spacing));
+  const P = K * gap;
+
+  const margin = Math.min(c.margin, (c.width - 1) / 2);
+  const x0 = margin;
+  const x1 = c.width - margin;
+  const cy = c.height / 2;
+
+  const xs = new Float64Array(S);
+  for (let j = 0; j < S; j++) xs[j] = x0 + (j / (S - 1)) * (x1 - x0);
+
+  const rows = [];
+  for (let i = 0; i < N; i++) rows.push(new Float64Array(S));
+  const w = new Float64Array(K);
+
+  for (let j = 0; j < S; j++) {
+    const u = j / (S - 1);
+    const sx = xs[j];
+    // Envelope blends the weights back to even and the undulation to flat, so
+    // the stack resolves into plain rules at the edges.
+    const env = c.envelope > 0 ? Math.pow(Math.sin(Math.PI * u), c.envelope) : 1;
+
+    let sum = 0;
+    for (let k = 0; k < K; k++) {
+      const ny = NOISE_ORIGIN + (k * L) / K;
+      let lx = sx;
+      if (warpField) {
+        // Warp moves where the weights are looked up, never where points are
+        // drawn: shifting points sideways per row is what would cross them.
+        lx += (warpField.noise(NOISE_ORIGIN + sx * c.scaleX * 0.5, ny, L) - 0.5) * c.warp;
+      }
+      const n = field.noise(NOISE_ORIGIN + lx * c.scaleX, ny, L);
+      const wk = 1 + (Math.exp(c.contrast * (n - 0.5)) - 1) * env;
+      w[k] = wk;
+      sum += wk;
+    }
+
+    // One curve shared by every line moves the stack without crossing it.
+    const top = (topField.noise(NOISE_ORIGIN + sx * c.scaleX, NOISE_ORIGIN) - 0.5) * c.amplitude * env;
+    let y = cy - ((N - 1) * gap) / 2 + top;
+    const scale = P / sum;
+    for (let i = 0; i < N; i++) {
+      rows[i][j] = y;
+      y += w[i % K] * scale;
+    }
+  }
+
+  return { xrows: rows.map(() => xs), rows, S };
+}
+
 // ─── Occlusion ────────────────────────────────────────────────────────────────
 // Read the stack as a terrain lit from the front: the last line is nearest the
 // viewer and every line hides whatever sits below its crest. Walking front to
@@ -441,7 +605,7 @@ function computeRuns(c, field) {
   const { xrows, rows, S } = field;
   const perRow = rows.map(() => []);
 
-  if (!c.occlude) {
+  if (!c.occlude || c.repeat) {
     for (let i = 0; i < rows.length; i++) perRow[i].push([0, S - 1]);
     return perRow;
   }
@@ -540,24 +704,200 @@ function exportSvg(c, inner) {
 const svg = document.getElementById('svg');
 const statusEl = document.getElementById('status');
 let lastInner = '';
+let lastPage = { width: cfg.width, height: cfg.height };  // what lastInner was drawn on
 let pending = false;
 
 function render() {
+  if (videoOn(cfg)) {
+    prepareVideo();
+    drawVideoFrame();
+    return;
+  }
+  stopVideo();
+
   const t0 = performance.now();
 
-  const field = buildField(cfg);
+  const field = cfg.repeat ? buildStack(cfg) : buildField(cfg);
   const perRow = computeRuns(cfg, field);
   const { inner, pathCount } = markup(cfg, field, perRow);
 
   svg.setAttribute('viewBox', `0 0 ${r2(cfg.width)} ${r2(cfg.height)}`);
   svg.innerHTML = inner;
   lastInner = inner;
+  lastPage = { width: cfg.width, height: cfg.height };
 
   const runCount = perRow.reduce((n, r) => n + r.length, 0);
   const pointCount = perRow.reduce((n, r) => n + r.reduce((m, [a, b]) => m + (b - a + 1), 0), 0);
   statusEl.textContent =
     `${pathCount} paths · ${runCount} strokes · ${pointCount.toLocaleString()} points · ` +
     `${Math.round(performance.now() - t0)} ms`;
+}
+
+// ─── Video ────────────────────────────────────────────────────────────────────
+// The frame is one band tall (P = period · spacing) and frame f draws lines
+// f … f+K relative to line f:
+//
+//   slot j of frame f = y_{f+j}(x) − y_f(x)
+//
+// Stepping f re-anchors the frame on the next line, so slot j moves by
+// g_{f+j} − g_f: the bunching that lives at line m shows up at slot m − f and
+// rolls up through the frame one slot per frame. Slots 0 and K are always flat
+// at 0 and P (the band sums to P at every x), so they frame the picture, and
+// frame K is frame 0 again because the gaps are K-periodic — the loop closes
+// exactly, and the video also tiles vertically without a seam.
+
+const anim = { stack: null, K: 0, P: 0, frame: 0, timer: 0 };
+
+function prepareVideo() {
+  const K = Math.max(1, Math.round(cfg.period));
+  anim.K = K;
+  anim.P = K * Math.max(MIN_GAP, Math.abs(cfg.spacing));
+  // 2K lines: frame f reads lines f … f+K, and f runs to K − 1.
+  anim.stack = buildStack({ ...cfg, lines: 2 * K });
+  anim.frame %= K;
+  clearInterval(anim.timer);
+  anim.timer = setInterval(() => {
+    anim.frame = (anim.frame + 1) % anim.K;
+    drawVideoFrame();
+  }, 1000 / cfg.fps);
+}
+
+function stopVideo() {
+  clearInterval(anim.timer);
+  anim.timer = 0;
+}
+
+function videoFrame(stack, K, f) {
+  const { rows, xrows, S } = stack;
+  const base = rows[f];
+  const out = [];
+  for (let j = 0; j <= K; j++) {
+    const src = rows[f + j];
+    const ys = new Float64Array(S);
+    for (let s = 0; s < S; s++) ys[s] = src[s] - base[s];
+    out.push(ys);
+  }
+  return { rows: out, xrows: out.map(() => xrows[0]), S };
+}
+
+function drawVideoFrame() {
+  const t0 = performance.now();
+  const page = { ...cfg, height: anim.P };
+  const field = videoFrame(anim.stack, anim.K, anim.frame);
+  const perRow = field.rows.map(() => [[0, field.S - 1]]);
+  const { inner } = markup(page, field, perRow);
+
+  svg.setAttribute('viewBox', `0 0 ${r2(page.width)} ${r2(page.height)}`);
+  svg.innerHTML = inner;
+  lastInner = inner;
+  lastPage = { width: page.width, height: page.height };
+
+  statusEl.textContent =
+    `frame ${anim.frame + 1}/${anim.K} · ${r2(page.width)} × ${r2(anim.P)} mm · ` +
+    `${(anim.K / cfg.fps).toFixed(2)} s loop · ${Math.round(performance.now() - t0)} ms`;
+}
+
+/** Canvas twin of markup(), for the encoder: one stroke per line so overlaps still accumulate. */
+function paintFrame(ctx, c, field, W, H, P) {
+  const sx = W / c.width, sy = H / P;
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = c.invert ? '#000' : '#fff';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = c.invert ? '#fff' : '#000';
+  ctx.globalAlpha = c.opacity;
+  ctx.lineWidth = c.weight * sx;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const xs = field.xrows[0];
+  for (const ys of field.rows) {
+    ctx.beginPath();
+    ctx.moveTo(xs[0] * sx, ys[0] * sy);
+    for (let s = 1; s < field.S; s++) ctx.lineTo(xs[s] * sx, ys[s] * sy);
+    ctx.stroke();
+  }
+}
+
+// WebCodecs gives frame-exact timestamps, which a real-time MediaRecorder
+// capture can't, and a seamless loop depends on that. The muxer is only
+// fetched when someone actually exports.
+const MP4_MUXER = 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/+esm';
+// High → Main → Baseline, highest levels first; the first one this browser
+// will encode at the requested size wins.
+const VIDEO_CODECS = ['avc1.640034', 'avc1.4d0034', 'avc1.42003e', 'avc1.42001f'];
+const MAX_VIDEO_SIDE = 4096;
+const even = n => Math.max(2, 2 * Math.round(n / 2));  // H.264 wants even sides
+
+async function exportVideo(btn) {
+  if (!videoOn(cfg) || !anim.stack) return;
+  if (typeof VideoEncoder === 'undefined') { flash(btn, 'no WebCodecs here'); return; }
+
+  // Snapshot: the preview keeps animating and the sliders stay live.
+  const c = { ...cfg };
+  const { stack, K, P } = anim;
+  const label = btn.textContent;
+  btn.disabled = true;
+
+  try {
+    const { Muxer, ArrayBufferTarget } = await import(MP4_MUXER);
+
+    let W = even(c.videoPx);
+    let H = even((c.videoPx * P) / c.width);
+    const over = Math.max(W, H) / MAX_VIDEO_SIDE;
+    if (over > 1) { W = even(W / over); H = even(H / over); }
+
+    let config = null;
+    for (const codec of VIDEO_CODECS) {
+      const cand = { codec, width: W, height: H, framerate: c.fps,
+                     bitrate: Math.max(1e6, Math.round(W * H * c.fps * 0.3)) };
+      if ((await VideoEncoder.isConfigSupported(cand)).supported) { config = cand; break; }
+    }
+    if (!config) throw new Error(`no H.264 encoder for ${W}×${H}`);
+
+    const muxer = new Muxer({
+      target: new ArrayBufferTarget(),
+      video: { codec: 'avc', width: W, height: H, frameRate: c.fps },
+      fastStart: 'in-memory',
+    });
+    let failure = null;
+    const encoder = new VideoEncoder({
+      output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+      error: e => { failure = e; },
+    });
+    encoder.configure(config);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const total = K * Math.round(c.loops);
+    const dt = 1e6 / c.fps;  // µs
+    for (let n = 0; n < total; n++) {
+      if (failure) throw failure;
+      paintFrame(ctx, c, videoFrame(stack, K, n % K), W, H, P);
+      const frame = new VideoFrame(canvas, { timestamp: Math.round(n * dt), duration: Math.round(dt) });
+      encoder.encode(frame, { keyFrame: n % K === 0 });
+      frame.close();
+      if (n % 8 === 0) btn.textContent = `encoding ${Math.round((100 * n) / total)}%`;
+      // Back-pressure: don't queue the whole loop of frames in memory.
+      while (encoder.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 0));
+    }
+    await encoder.flush();
+    if (failure) throw failure;
+    encoder.close();
+    muxer.finalize();
+
+    download(new Blob([muxer.target.buffer], { type: 'video/mp4' }),
+             `wavy-${c.seed}-${Date.now().toString(36)}.mp4`);
+    btn.textContent = label;
+    flash(btn, 'mp4 saved ✓');
+  } catch (e) {
+    console.error(e);
+    btn.textContent = label;
+    flash(btn, 'export failed');
+  } finally {
+    btn.disabled = !videoOn(cfg);
+  }
 }
 
 // Sliders fire far faster than a 300-line field can be rebuilt; coalesce to one
@@ -602,11 +942,14 @@ function clamp(p, n) {
 // ─── Panel ────────────────────────────────────────────────────────────────────
 
 const panel = document.getElementById('panel');
+const btnMp4 = document.getElementById('btn-mp4');
 const inputs = {};  // id → { range, number }
+const sections = {};  // group → section element
 
 for (const groupName of [...new Set(PARAMS.map(p => p.group))]) {
   const section = document.createElement('div');
   section.className = 'pgroup';
+  sections[groupName] = section;
 
   const heading = document.createElement('h2');
   heading.textContent = groupName;
@@ -653,14 +996,22 @@ for (const groupName of [...new Set(PARAMS.map(p => p.group))]) {
 /** Push cfg back out to every control — after a preset, reseed or reset. */
 function syncPanel() {
   for (const p of PARAMS) {
+    const off = !!(GROUP_DISABLED[p.group]?.(cfg) || PARAM_DISABLED[p.id]?.(cfg));
     inputs[p.id].range.value = cfg[p.id];
     inputs[p.id].number.value = cfg[p.id];
+    inputs[p.id].range.disabled = off;
+    inputs[p.id].number.disabled = off;
+  }
+  for (const [group, section] of Object.entries(sections)) {
+    section.classList.toggle('off', !!GROUP_DISABLED[group]?.(cfg));
   }
   for (const t of TOGGLES) {
     const btn = document.getElementById(t.btn);
     btn.textContent = `${t.label}: ${cfg[t.id] ? 'on' : 'off'}`;
     btn.classList.toggle('active', cfg[t.id]);
+    btn.disabled = !!TOGGLE_DISABLED[t.id]?.(cfg);
   }
+  btnMp4.disabled = !videoOn(cfg);
 }
 
 // ─── Presets ──────────────────────────────────────────────────────────────────
@@ -716,18 +1067,25 @@ btnLink.addEventListener('click', async () => {
   }
 });
 
-const btnSvg = document.getElementById('btn-svg');
-btnSvg.addEventListener('click', () => {
-  const blob = new Blob([exportSvg(cfg, lastInner)], { type: 'image/svg+xml' });
+function download(blob, name) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `wavy-${cfg.seed}-${Date.now().toString(36)}.svg`;
+  a.download = name;
   a.click();
   // Some browsers read the blob asynchronously after click(), so don't revoke yet.
   setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+const btnSvg = document.getElementById('btn-svg');
+btnSvg.addEventListener('click', () => {
+  // lastPage, not cfg: in video the drawing is one band tall, not the page.
+  download(new Blob([exportSvg(lastPage, lastInner)], { type: 'image/svg+xml' }),
+           `wavy-${cfg.seed}-${Date.now().toString(36)}.svg`);
   flash(btnSvg, 'svg saved ✓');
 });
+
+btnMp4.addEventListener('click', () => exportVideo(btnMp4));
 
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 
