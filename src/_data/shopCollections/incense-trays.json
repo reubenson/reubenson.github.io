@@ -5,9 +5,168 @@
   "title": "Incense Trays",
   "descriptionHtml": "<p>incense trays</p>",
   "currencyCode": "USD",
-  "productCount": 7,
-  "generatedAt": "2026-11-23T14:59:11.237Z",
+  "productCount": 9,
+  "generatedAt": "2026-12-07T01:31:37.684Z",
   "products": [
+    {
+      "id": "gid://shopify/Product/15793130242120",
+      "legacyId": "15793130242120",
+      "handle": "incense-tray-7",
+      "title": "Incense Tray",
+      "status": "ACTIVE",
+      "onlineStoreUrl": "https://shop.reubenson.com/products/incense-tray-7",
+      "availableForSale": false,
+      "description": "",
+      "descriptionHtml": "",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/S0170440.jpg?v=1795445827",
+        "altText": null,
+        "width": 1611,
+        "height": 1611
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/S0170440.jpg?v=1795445827",
+          "altText": "",
+          "width": 1611,
+          "height": 1611
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/S0180441.jpg?v=1795445827",
+          "altText": "",
+          "width": 1659,
+          "height": 1659
+        }
+      ],
+      "price": {
+        "min": "40.0",
+        "max": "40.0",
+        "currencyCode": "USD"
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/57659054358600",
+          "legacyId": "57659054358600",
+          "title": "Default Title",
+          "price": "40.00",
+          "availableForSale": false,
+          "inventoryQuantity": 0,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "imageUrl": null
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15805981294664",
+      "legacyId": "15805981294664",
+      "handle": "incense-tray-11",
+      "title": "Incense Tray",
+      "status": "ACTIVE",
+      "onlineStoreUrl": "https://shop.reubenson.com/products/incense-tray-11",
+      "availableForSale": true,
+      "description": "",
+      "descriptionHtml": "",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/2F03661C-C3DE-4596-A954-2E0DD29D75C1.jpg?v=1796606410",
+        "altText": null,
+        "width": 1617,
+        "height": 1617
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/2F03661C-C3DE-4596-A954-2E0DD29D75C1.jpg?v=1796606410",
+          "altText": "",
+          "width": 1617,
+          "height": 1617
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/ECA08994-AA5F-4BFA-8AB6-F367B688B0E3.jpg?v=1796606413",
+          "altText": "",
+          "width": 1588,
+          "height": 1588
+        }
+      ],
+      "price": {
+        "min": "40.0",
+        "max": "40.0",
+        "currencyCode": "USD"
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/57719023796296",
+          "legacyId": "57719023796296",
+          "title": "Default Title",
+          "price": "40.00",
+          "availableForSale": true,
+          "inventoryQuantity": 1,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "imageUrl": null
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Product/15805980508232",
+      "legacyId": "15805980508232",
+      "handle": "incense-tray-10",
+      "title": "Incense Tray",
+      "status": "ACTIVE",
+      "onlineStoreUrl": "https://shop.reubenson.com/products/incense-tray-10",
+      "availableForSale": true,
+      "description": "",
+      "descriptionHtml": "",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/DE9AFE0C-58A6-434F-92C3-647944B877EB.jpg?v=1796607082",
+        "altText": null,
+        "width": 1371,
+        "height": 1371
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/DE9AFE0C-58A6-434F-92C3-647944B877EB.jpg?v=1796607082",
+          "altText": "",
+          "width": 1371,
+          "height": 1371
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/885469CE-2C5E-4A1A-BB36-31321DC9DB05.jpg?v=1796606345",
+          "altText": "",
+          "width": 1574,
+          "height": 1574
+        }
+      ],
+      "price": {
+        "min": "40.0",
+        "max": "40.0",
+        "currencyCode": "USD"
+      },
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/57719022190664",
+          "legacyId": "57719022190664",
+          "title": "Default Title",
+          "price": "40.00",
+          "availableForSale": true,
+          "inventoryQuantity": 1,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "imageUrl": null
+        }
+      ]
+    },
     {
       "id": "gid://shopify/Product/15793131454536",
       "legacyId": "15793131454536",
@@ -100,59 +259,6 @@
         {
           "id": "gid://shopify/ProductVariant/57659054882888",
           "legacyId": "57659054882888",
-          "title": "Default Title",
-          "price": "40.00",
-          "availableForSale": true,
-          "inventoryQuantity": 1,
-          "selectedOptions": [
-            {
-              "name": "Title",
-              "value": "Default Title"
-            }
-          ],
-          "imageUrl": null
-        }
-      ]
-    },
-    {
-      "id": "gid://shopify/Product/15793130242120",
-      "legacyId": "15793130242120",
-      "handle": "incense-tray-7",
-      "title": "Incense Tray",
-      "status": "ACTIVE",
-      "onlineStoreUrl": "https://shop.reubenson.com/products/incense-tray-7",
-      "availableForSale": true,
-      "description": "",
-      "descriptionHtml": "",
-      "featuredImage": {
-        "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/S0170440.jpg?v=1795445827",
-        "altText": null,
-        "width": 1611,
-        "height": 1611
-      },
-      "images": [
-        {
-          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/S0170440.jpg?v=1795445827",
-          "altText": "",
-          "width": 1611,
-          "height": 1611
-        },
-        {
-          "url": "https://cdn.shopify.com/s/files/1/0567/0915/2840/files/S0180441.jpg?v=1795445827",
-          "altText": "",
-          "width": 1659,
-          "height": 1659
-        }
-      ],
-      "price": {
-        "min": "40.0",
-        "max": "40.0",
-        "currencyCode": "USD"
-      },
-      "variants": [
-        {
-          "id": "gid://shopify/ProductVariant/57659054358600",
-          "legacyId": "57659054358600",
           "title": "Default Title",
           "price": "40.00",
           "availableForSale": true,
@@ -280,7 +386,7 @@
       "title": "Incense Tray",
       "status": "ACTIVE",
       "onlineStoreUrl": "https://shop.reubenson.com/products/incense-tray-4",
-      "availableForSale": true,
+      "availableForSale": false,
       "description": "",
       "descriptionHtml": "",
       "featuredImage": {
@@ -314,8 +420,8 @@
           "legacyId": "57659050262600",
           "title": "Default Title",
           "price": "40.00",
-          "availableForSale": true,
-          "inventoryQuantity": 1,
+          "availableForSale": false,
+          "inventoryQuantity": 0,
           "selectedOptions": [
             {
               "name": "Title",
