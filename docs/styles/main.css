@@ -1634,6 +1634,21 @@ a {
 }
 
 @media print {
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .content {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    inset: auto;
+  }
+  .page-border {
+    display: none;
+  }
   .print-page-break {
     break-after: page;
   }

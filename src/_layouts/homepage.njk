@@ -8,8 +8,8 @@ title: Reuben Son Homepage
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
-    <meta name="description" content="Reuben Son: software developer, sound artist, and ceramist">
-    <meta name="keywords" content="reuben son, nyc, software engineer, private chronology, electronic music, ceramics">
+    <meta name="description" content="Reuben Son: software developer, sound and sculpture artist">
+    <meta name="keywords" content="reuben son, nyc, software, sound, sculpture, ceramics, unda maris">
     <meta property="og:title" content="{{ title }}" />
     <meta property="og:description" content="Reuben Son: software developer, sound artist, and ceramist" />
     <meta property="og:image" content="https://reubenson.com/public/homepage-minimal.jpeg" />
@@ -18,7 +18,7 @@ title: Reuben Son Homepage
     {% include "broider.njk" %}
     <link rel="stylesheet" href="/bundle.css">
     <link rel="stylesheet" href="/styles/main.css">
-    
+
     {% include "gtm.njk" %}
   </head>
   <body class="homepage">
@@ -102,22 +102,22 @@ title: Reuben Son Homepage
 
       function formatExpiredDate(expiryDateStr) {
         if (!expiryDateStr) return null;
-        
+
         const expiryDate = new Date(expiryDateStr);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         expiryDate.setHours(0, 0, 0, 0);
-        
+
         if (expiryDate < today) {
-          const monthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 
+          const monthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
                              'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
           const month = monthNames[expiryDate.getMonth()];
           const year = expiryDate.getFullYear();
-          
+
           // Check if the original string contains a day (has a comma, which indicates "Month Day, Year" format)
           // or has a number between month and year
           const hasDay = expiryDateStr.includes(',') || /\w+\s+\d{1,2}\s+\d{4}/.test(expiryDateStr);
-          
+
           if (hasDay) {
             const day = expiryDate.getDate();
             return `${day} ${month} ${year}`;
@@ -136,7 +136,7 @@ title: Reuben Son Homepage
         const hoverImage = document.querySelector('.hover-image');
         const glyph = document.querySelector('.glyph');
         const expiredDate = document.querySelector('.card.back .expired-date');
-        
+
         cardQuote.style.width = data.width || '130px';
         header.innerHTML = data.header || '';
         content.innerHTML = data.content || '';

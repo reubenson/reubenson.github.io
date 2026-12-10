@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reuben Son</title>
-    <meta name="description" content="Reuben Son: software developer, sound artist, and ceramist">
-    <meta name="keywords" content="reuben son, nyc, software engineer, private chronology, electronic music, ceramics">
+    <meta name="description" content="Reuben Son: software developer, sound and sculpture artist">
+    <meta name="keywords" content="reuben son, nyc, software, sound, sculpture, ceramics, unda maris">
     <meta property="og:title" content="Reuben Son" />
     <meta property="og:description" content="Reuben Son: software developer, sound artist, and ceramist" />
     <meta property="og:image" content="https://reubenson.com/public/homepage-minimal.jpeg" />
@@ -41,7 +41,7 @@
 
     <link rel="stylesheet" href="/bundle.css">
     <link rel="stylesheet" href="/styles/main.css">
-    
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-90GXJSKXY9"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -93,10 +93,7 @@
           <div class="container">
             <header>
               <h1><a href="/about">Reuben Son</a></h1>
-              <!-- Reuben Son (_latin_ son : **sound**, _korean_ 손 : **hand** ) _makes [software, sound, and ceramics](/about)_ -->
-<p><em>Makes <a href="/about">software, sound, and ceramics</a></em></p>
-<!-- <br/><br/><br/><br/><br/> -->
-<!-- Feel free to poke around my [projects](/projects) and [gift shop](/shop) while you're here :) -->
+              <p><em>Makes <a href="/about">software, sound, and sculpture</a></em></p>
 
             </header>
           </div>
@@ -114,7 +111,7 @@
             </div>
           <div class="card-footer">
             <p>
-              site last updated sunday, december 6, 2026
+              site last updated thursday, december 10, 2026
             </p>
           </div>
           <div class="container-background"></div>
@@ -312,22 +309,22 @@
 
       function formatExpiredDate(expiryDateStr) {
         if (!expiryDateStr) return null;
-        
+
         const expiryDate = new Date(expiryDateStr);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         expiryDate.setHours(0, 0, 0, 0);
-        
+
         if (expiryDate < today) {
-          const monthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 
+          const monthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
                              'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
           const month = monthNames[expiryDate.getMonth()];
           const year = expiryDate.getFullYear();
-          
+
           // Check if the original string contains a day (has a comma, which indicates "Month Day, Year" format)
           // or has a number between month and year
           const hasDay = expiryDateStr.includes(',') || /\w+\s+\d{1,2}\s+\d{4}/.test(expiryDateStr);
-          
+
           if (hasDay) {
             const day = expiryDate.getDate();
             return `${day} ${month} ${year}`;
@@ -346,7 +343,7 @@
         const hoverImage = document.querySelector('.hover-image');
         const glyph = document.querySelector('.glyph');
         const expiredDate = document.querySelector('.card.back .expired-date');
-        
+
         cardQuote.style.width = data.width || '130px';
         header.innerHTML = data.header || '';
         content.innerHTML = data.content || '';

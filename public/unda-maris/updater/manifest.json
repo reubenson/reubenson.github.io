@@ -1,0 +1,15 @@
+{
+  "generated": "2026-12-10T14:35:09.734Z",
+  "firmwares": [
+    {
+      "id": "unda-maris-prod",
+      "name": "Unda Maris firmware",
+      "version": "6c7d21f",
+      "address": "0x08000000",
+      "loader": "rom",
+      "file": "firmware/unda-maris.bin",
+      "size": 114288,
+      "sha256": "6aa5e523c73ccb613bd9876dac061aecedd76bb693a6fbd4fdd3713e8e0ec17f"
+    }
+  ]
+}

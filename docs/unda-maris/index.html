@@ -94,13 +94,6 @@
         
           
             <span class="project-meta-item">
-              <span class="project-meta-label">PDF manual</span> 
-              <span class="project-meta-value">
-                (coming soon)
-              </span>
-            </span>
-          
-            <span class="project-meta-item">
               <span class="project-meta-label">Firmware updates</span> 
               <span class="project-meta-value">
                 (coming soon)
@@ -119,24 +112,41 @@
         
       </div>
       
-      <div class="content-wrapper ">
-        <h1 class="project-grid-item-full">Quickstart</h1>
-<h3 class="project-grid-item-full">Connect</h3>
-<ul class="project-grid-item-full">
-<li><strong>USB-C</strong> to power the device.</li>
-<li><strong>line out</strong> to your stereo system or <strong>headphone out</strong>.</li>
+      <div class="content-wrapper no-grid">
+        <p><strong>This is a guide to <a href="https://studioultramarine.metalabel.com/unda-maris"><em>Unda Maris</em></a> by Reuben Son.</strong></p>
+<p>This document is being actively maintained, but is also formatted for ease of printing to paper or PDF.</p>
+<h2>Connect</h2>
+<ul>
+<li><strong>USB-C</strong> power input is along the bottom left corner of the device</li>
+<li><strong>Line Out</strong> to your stereo system or *<em>headphone out</em></li>
+<li><strong>MIDI In</strong> for connecting your MIDI source (i.e. keyboard)</li>
+<li><strong>MIDI Out</strong> for sending MIDI to another device (note that this feature is still in beta)</li>
 </ul>
-<h3 class="project-grid-item-full">Play</h3>
-<p class="project-grid-item-full">The Unda Maris composition plays automatically when powered. The power input is along the bottom left corner of the device. The <strong>Daisy Seed</strong> microcomputer that Unda Maris is built on also has a USB-C input but it is recessed further in and should not be connected to directly unless you are updating the firmware.</p>
-<ul class="project-grid-item-full">
+<p>The <strong>Daisy Seed</strong> microcomputer that Unda Maris is built on also has a USB-C input, but it is recessed further in and should not be used unless you are updating the firmware.</p>
+<h2>Play</h2>
+<p>The Unda Maris composition plays automatically when powered.</p>
+<ul>
 <li>Touch the middle of the touch-surface to hear all four voices. Move your finger up (towards the audio outputs) to bring the highest voices forward and let the bass fall back; move it down towards the bottom edge (USB side) to bring the lower voices forward.</li>
 <li>Adjust volume by moving your finger up/down on the touch-surface while also touching the contact on the back of the device labeled <code>VOL</code> (⠧⠕⠇).</li>
 <li>Pause and un-pause the music by tapping the touch-surface quickly three times.</li>
-<li>To change to instrument-mode, just plug in a <code>MIDI</code> instrument and begin playing. You can adjust the degree of binaural beating while playing with the touch-surface. Tap the touch-surface quickly three times to turn the composition back on.</li>
+<li>To change to <strong>instrument-mode</strong>, just plug in a <code>MIDI</code> instrument and begin playing. You can adjust the degree of binaural beating while playing with the touch-surface. Tap the touch-surface quickly three times to turn the composition back on.</li>
 </ul>
-<h3 class="project-grid-item-full">Troubleshooting</h3>
-<p class="project-grid-item-full">If the device goes silent, it may have paused, the volume may be all the way down, or it may have crashed. If adjusting volume or triple-tap to unpause does not address the issue, you may just need to restart the device by unplugging and re-plugging the power.</p>
-<p class="project-grid-item-full">For support, bug reports, and feature requests, email <a href="mailto:reubenson+support@gmail.com?subject=Unda%20Maris%20Support">reubenson+support@gmail.com</a>.</p>
+<h2>Touch</h2>
+<p><em>Unda Maris</em> features an experimental touch interface consisting of four separate electrodes (gold-plated copper traces). Due to quirks of this design, the sensitivity to touch is not entirely even across the surface, and the majority of its sensitivity is in the central region. To tune the audio output to your liking, you may place your index finger in the middle third and rock your finger slowly to dial in the sound.</p>
+<h2>Troubleshooting</h2>
+<p>If you are not hearing audio, the easiest thing to try is to power cycle the device by unplugging USB power and plugging it back in.</p>
+<p>When the device is powered, you should see a red LED turned on inside the device. If you do not see this light check whether your USB cable might be damaged, and if swapping out for a different power source does not resolve the issue, contact <a href="mailto:reubenson+support@gmail.com?subject=Unda%20Maris%20Support">reubenson+support@gmail.com</a></p>
+<h2>MIDI</h2>
+<p>The device supports both MIDI Type A and B inputs, and MIDI output is type A.</p>
+<ul>
+<li><strong>MIDI in:</strong> play notes on any channel. Up to 12 notes sound at once, and velocity sets how loud each note is and how quickly it swells in. Pitch bend and aftertouch are ignored.</li>
+<li><strong>MIDI out:</strong> each of the 12 voices sends its notes on its own channel, 1–12, with a pitch bend that carries the instrument’s tuning. Set the receiving instrument’s pitch-bend range to ±2 semitones on every channel, or it will play the notes in the wrong tuning.</li>
+</ul>
+<!--## Updating the firmware
+
+New firmware installs from the browser: see [Updating the firmware](/unda-maris/update/).-->
+<h2>Support</h2>
+<p>For support, bug reports, and feature requests, email <a href="mailto:reubenson+support@gmail.com?subject=Unda%20Maris%20Support">reubenson+support@gmail.com</a>.</p>
 
       </div>
 
