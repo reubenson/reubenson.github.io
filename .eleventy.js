@@ -1,5 +1,5 @@
 const { EleventyRenderPlugin } = require("@11ty/eleventy");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
+const { rssPlugin: pluginRss } = require("@11ty/eleventy-plugin-rss");
 const markdownIt = require('markdown-it');
 const sass = require('sass');
 const path = require('path');
@@ -27,6 +27,11 @@ module.exports = function (eleventyConfig) {
       };
     }
   });
+
+  // Eleventy 3's dev server serves passthrough files from memory instead of
+  // copying them. docs/ is produced by `npm run dev` and committed, so keep
+  // copying to disk or new passthrough files never reach the deployed site.
+  eleventyConfig.setServerPassthroughCopyBehavior("copy");
 
   eleventyConfig.addPassthroughCopy("splide.min.js");
   eleventyConfig.addPassthroughCopy("splide.min.css");
