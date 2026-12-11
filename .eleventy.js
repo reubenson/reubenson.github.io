@@ -13,18 +13,18 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addTemplateFormats("scss");
   eleventyConfig.addExtension("scss", {
     outputFileExtension: "css",
-    compile: async function (inputContent) {
-      return async (data) => {
-        try {
-          const result = sass.compileString(inputContent, {
-            loadPaths: ['src/styles']
-          });
-          return result.css;
-        } catch (error) {
-          console.error('SCSS Processing Error:', error);
-          return '';
-        }
-      };
+    compile: async function (inputContent, inputPath) {
+      const parsed = path.parse(inputPath);
+      // Partials (_foo.scss) are only meant to be imported, not compiled on
+      // their own; returning nothing tells Eleventy to skip writing them.
+      if (parsed.name.startsWith("_")) return;
+
+      const result = sass.compileString(inputContent, {
+        loadPaths: [parsed.dir || ".", "src/styles"]
+      });
+      // rebuild this file in --serve when an imported partial changes
+      this.addDependencies(inputPath, result.loadedUrls);
+      return async () => result.css;
     }
   });
 
@@ -156,11 +156,6 @@ module.exports = function (eleventyConfig) {
     });
   });
 
-  // Instead of passthrough copy, we'll add a custom collection
-  eleventyConfig.addCollection("styles", function (collectionApi) {
-    return collectionApi.getFilteredByGlob("src/_styles/**/*.scss");
-  });
-
   // Newsletter issues (src/newsletter/01.md, 02.md, ...), oldest first.
   // Excludes index.md and unsubscribe.md. Feeds off each issue's `date`.
   eleventyConfig.addCollection("newsletter", function (collectionApi) {
@@ -190,19 +185,6 @@ module.exports = function (eleventyConfig) {
       return yearB - yearA; // Reverse chronological (newest first)
     });
   });
-
-  // Add a custom filter to process SCSS
-  // eleventyConfig.addFilter("processScss", function(scssContent) {
-  //   try {
-  //     const result = sass.compileString(scssContent, {
-  //       loadPaths: ['src/_styles']
-  //     });
-  //     return result.css;
-  //   } catch (error) {
-  //     console.error('SCSS Processing Error:', error);
-  //     return '';
-  //   }
-  // });
 
   return {
     dir: {
