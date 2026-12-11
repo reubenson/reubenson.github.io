@@ -73,14 +73,21 @@
 
   //   {# card styling #}
   .cards {
+    // Rendered width of the card stack (mirrors width/max-width below) and
+    // its total height: two 8:5 cards plus the 40px gap between them.
+    --cards-width: min(450px, 100vw - 60px);
+    --cards-height: calc(var(--cards-width) * 1.25 + 40px);
+
     left: 0;
     margin: auto;
     position: absolute;
     right: 0;
     width: calc(100% - 60px);
-    top: 50%;
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
+    // Center vertically, but never let the top edge go above the viewport:
+    // when the cards are taller than the screen the page scrolls instead of
+    // clipping them (translateY(-50%) pushed them out of reach).
+    top: max(20px, (100vh - var(--cards-height)) / 2);
+    padding-bottom: 20px;
     z-index: 1;
     opacity: 0.95;
   }
@@ -402,14 +409,6 @@
     background-position: center;
   }
 
-  @media screen and (min-height: 550px) {
-    .cards {
-      top: 50%;
-      -ms-transform: translateY(-50%);
-      transform: translateY(-50%);
-    }
-  }
-
   @media screen and (min-width: 768px) {
     .card-container {
       border: solid black 1px;
@@ -419,6 +418,47 @@
       &:not(.hidden) {
         display: block;
       }
+    }
+  }
+
+  // The front card's own arrow only exists in the short-viewport stack below.
+  .card.front .right-arrow {
+    display: none;
+  }
+
+  // Viewports too short for the two cards one above the other (which needs
+  // about 1.25 × card width + 80px of height): the front card becomes the
+  // first card of the announcement stack, laid directly on top of it. Its
+  // arrow lifts it off (adds `show-back`), revealing the latest announcement;
+  // the announcement card's arrow then paginates as usual.
+  @media screen and (max-height: 640px) and (min-aspect-ratio: 4/5) {
+    .cards {
+      // Also shrink the card to fit the height, keeping 40px above and below.
+      --cards-width: min(450px, 100vw - 60px, (100vh - 80px) * 1.6);
+      --cards-height: calc(var(--cards-width) * 0.625);
+      width: var(--cards-width);
+      display: grid;
+      padding-bottom: 0;
+    }
+
+    .card-container {
+      grid-area: 1 / 1;
+    }
+
+    .card-container:nth-child(1) {
+      z-index: 1;
+    }
+
+    .card-container:nth-child(2) {
+      margin-top: 0;
+    }
+
+    .card.front .right-arrow {
+      display: flex;
+    }
+
+    .cards.show-back .card-container:nth-child(1) {
+      display: none;
     }
   }
 }

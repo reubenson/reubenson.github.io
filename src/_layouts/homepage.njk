@@ -28,6 +28,10 @@ title: Reuben Son Homepage
     <div class="cards">
       <div class="card-container">
         <div class="card front broider-cancel">
+          {# only shown on short viewports, where this card sits on top of the announcement stack #}
+          <div class="right-arrow" onclick="document.querySelector('.cards').classList.add('show-back')" title="see announcements">
+            <span>⥻</span>
+          </div>
           <div class="container">
             <header>
               <h1><a href="/about">Reuben Son</a></h1>
@@ -182,7 +186,7 @@ title: Reuben Son Homepage
           // document.querySelector('.left-arrow').classList.remove('hidden');
         }
         if (index === ANNOUNCEMENTS_DATA.length - 1) {
-          document.querySelector('.right-arrow').classList.add('hidden');
+          document.querySelector('.card.back .right-arrow').classList.add('hidden');
         }
       }
     </script>

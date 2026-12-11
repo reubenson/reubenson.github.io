@@ -90,6 +90,10 @@
     <div class="cards">
       <div class="card-container">
         <div class="card front broider-cancel">
+          
+          <div class="right-arrow" onclick="document.querySelector('.cards').classList.add('show-back')" title="see announcements">
+            <span>⥻</span>
+          </div>
           <div class="container">
             <header>
               <h1><a href="/about">Reuben Son</a></h1>
@@ -111,7 +115,7 @@
             </div>
           <div class="card-footer">
             <p>
-              site last updated thursday, december 10, 2026
+              site last updated friday, december 11, 2026
             </p>
           </div>
           <div class="container-background"></div>
@@ -389,7 +393,7 @@
           // document.querySelector('.left-arrow').classList.remove('hidden');
         }
         if (index === ANNOUNCEMENTS_DATA.length - 1) {
-          document.querySelector('.right-arrow').classList.add('hidden');
+          document.querySelector('.card.back .right-arrow').classList.add('hidden');
         }
       }
     </script>

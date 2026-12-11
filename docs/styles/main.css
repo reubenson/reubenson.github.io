@@ -287,10 +287,6 @@ h3 {
   padding: 5px;
 }
 
-#mc_embed_signup .mc-field-group {
-  flex-grow: 1;
-  flex-shrink: 0;
-}
 #mc_embed_signup .mc-field-group:nth-child(2) {
   flex-basis: 100%;
 }
@@ -299,6 +295,10 @@ h3 {
 }
 #mc_embed_signup .mc-field-group:nth-child(4) {
   flex-basis: 49%;
+}
+#mc_embed_signup .mc-field-group {
+  flex-grow: 1;
+  flex-shrink: 0;
 }
 
 #mc_embed_signup .mc-field-group input {
@@ -418,7 +418,6 @@ nav.main-nav .active {
   font-weight: 100;
   margin: 0;
   width: 100%;
-  /* styling for promoting card from homepage */
 }
 .homepage .cards {
   font-family: "Ibarra Real Nova", serif;
@@ -476,14 +475,15 @@ nav.main-nav .active {
   position: absolute;
 }
 .homepage .cards {
+  --cards-width: min(450px, 100vw - 60px);
+  --cards-height: calc(var(--cards-width) * 1.25 + 40px);
   left: 0;
   margin: auto;
   position: absolute;
   right: 0;
   width: calc(100% - 60px);
-  top: 50%;
-  -ms-transform: translateY(-50%);
-  transform: translateY(-50%);
+  top: max(20px, (100vh - var(--cards-height)) / 2);
+  padding-bottom: 20px;
   z-index: 1;
   opacity: 0.95;
 }
@@ -713,6 +713,9 @@ nav.main-nav .active {
   bottom: 0;
   top: 0;
 }
+.homepage {
+  /* styling for promoting card from homepage */
+}
 .homepage .promo .card-container:nth-child(1),
 .homepage .promo h1,
 .homepage .promo .right-arrow,
@@ -734,19 +737,39 @@ nav.main-nav .active {
   background-size: cover;
   background-position: center;
 }
-@media screen and (min-height: 550px) {
-  .homepage .cards {
-    top: 50%;
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
-  }
-}
 @media screen and (min-width: 768px) {
   .homepage .card-container {
     border: solid black 1px;
   }
   .homepage .card-quote:hover .hover-image:not(.hidden) {
     display: block;
+  }
+}
+.homepage .card.front .right-arrow {
+  display: none;
+}
+@media screen and (max-height: 640px) and (min-aspect-ratio: 4/5) {
+  .homepage .cards {
+    --cards-width: min(450px, 100vw - 60px, (100vh - 80px) * 1.6);
+    --cards-height: calc(var(--cards-width) * 0.625);
+    width: var(--cards-width);
+    display: grid;
+    padding-bottom: 0;
+  }
+  .homepage .card-container {
+    grid-area: 1/1;
+  }
+  .homepage .card-container:nth-child(1) {
+    z-index: 1;
+  }
+  .homepage .card-container:nth-child(2) {
+    margin-top: 0;
+  }
+  .homepage .card.front .right-arrow {
+    display: flex;
+  }
+  .homepage .cards.show-back .card-container:nth-child(1) {
+    display: none;
   }
 }
 
@@ -1374,6 +1397,11 @@ nav.main-nav .active {
   z-index: 1002;
   display: flex;
   flex-direction: column;
+}
+.shop-cart-drawer[hidden] {
+  display: none;
+}
+.shop-cart-drawer {
   width: 300px;
   max-width: 90vw;
   height: 100%;
@@ -1381,9 +1409,6 @@ nav.main-nav .active {
   border-left: solid black 1px;
   box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
   font-family: "Ibarra Real Nova", sans-serif;
-}
-.shop-cart-drawer[hidden] {
-  display: none;
 }
 .shop-cart-drawer .shop-cart-header {
   margin-top: 0;

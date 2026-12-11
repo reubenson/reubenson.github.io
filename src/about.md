@@ -1,19 +1,19 @@
 ---
 layout: project.njk
 title: Reuben Son
-subtitle: "<em>latin</em> son: <strong>sound</strong>, <em>korean</em> 손: <strong>hand</strong>"
+subtitle: '<em>latin</em> son: <strong>sound</strong>, <em>korean</em> 손: <strong>hand</strong>'
 layoutType: two-column
-media: "software, sound, ceramics (and sentences)"
+media: 'software, sound, sculpture (and sentences)'
 hideSeeMore: true
 ---
+
 <div class="project-grid-item-full">
   {% renderFile './src/_includes/resume/artist-bio.md' %}
 </div>
 
 <div class="divider-line project-grid-item-full">✺ ✺ ✺</div>
 
-
-<!-- 
+<!--
 Consolidate artist statement and inject above
 Key themese and interests:
 * atmosphere
@@ -59,7 +59,6 @@ For more about this website, see [colophon](/colophon).
 <!-- When I was younger, I wanted to be a filmmaker, or a furniture designer, or a concert guitarist. While my fantasies of _becoming_ have shifted over the years, I still feel drawn to certain kinds of objects and forms of aesthetic experience. Over the last decade, my energies have settled, through desire paths and streams, into software, sound, and ceramics. -->
 
 <!-- I'm interested in the interplay of phenomonologically irreducible elements of surface and structure, of object and affect, of screen and software. I think of my methodology as broadly sculptural, in which form and content are not determined _a priori_, and the final work emerges in negotation with the materiality and poetics of the medium. -->
-
 
 <!-- The British psychoanalyst Christopher Bollas writes that "the aesthetic moment is a caesura in time when the subject feels held in symmetry and solitude by the spirit of the object" [1]. In our daily lives, these moments of transformative _caesura_ come unbeckoned, or not at all, and a life well-lived might be one in which the possibility of such moments feel close at hand. -->
 <!-- {.project-grid-item-4} -->

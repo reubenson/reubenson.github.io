@@ -13,15 +13,15 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "sass": "^1.89.0"
+    "sass": "^1.109.0"
   },
   "dependencies": {
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@uriopass/nosleep.js": "^0.12.2",
     "fast-xml-parser": "^5.12.1",
-    "markdown-it": "^14.0.0",
-    "markdown-it-attrs": "^4.3.1",
+    "markdown-it": "^14.3.3",
+    "markdown-it-attrs": "^4.5.0",
     "markdown-it-footnote": "^4.0.0",
-    "svgpath": "^2.6.0"
+    "svgpath": "^2.7.2"
   }
 }
