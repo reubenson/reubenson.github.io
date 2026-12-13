@@ -22,11 +22,8 @@ The Unda Maris composition plays automatically when powered.
 
 _Unda Maris_ features an experimental touch interface consisting of four separate electrodes (gold-plated copper traces). Due to quirks of this design, the sensitivity to touch is not entirely even across the surface, and the majority of its sensitivity is in the central region. To tune the audio output to your liking, you may place your index finger in the middle third and rock your finger slowly to dial in the sound.
 
-## Troubleshooting
-
-If you are not hearing audio, the easiest thing to try is to power cycle the device by unplugging USB power and plugging it back in.
-
-When the device is powered, you should see a red LED turned on inside the device. If you do not see this light check whether your USB cable might be damaged, and if swapping out for a different power source does not resolve the issue, contact [reubenson+support@gmail.com](mailto:reubenson+support@gmail.com?subject=Unda%20Maris%20Support)
+<figure class="unda-touch-plate" data-src="/public/unda-maris/touch-plate/trace-path.svg?v=53cdda8f3d"><figcaption>Four interlocking electrodes are produced by three meandering lines adapted from Wacław Szpakowski's "Rhythmical Lines" series.</figcaption></figure>
+<script type="module" src="/public/unda-maris/touch-plate/touch-plate.js?v=14c7cfb83b"></script>
 
 ## MIDI
 
@@ -34,3 +31,12 @@ The device supports both MIDI Type A and B inputs, and MIDI output is type A.
 
 - **MIDI in:** play notes on any channel. Up to 12 notes sound at once, and velocity sets how loud each note is and how quickly it swells in. Pitch bend and aftertouch are ignored.
 - **MIDI out:** each of the 12 voices sends its notes on its own channel, 1–12, with a pitch bend that carries the instrument's tuning. Set the receiving instrument's pitch-bend range to ±2 semitones on every channel, or it will play the notes in the wrong tuning.
+
+
+## Troubleshooting
+
+If you are not hearing audio, the easiest thing to try is to power cycle the device by unplugging USB power and plugging it back in.
+
+When the device is powered, you should see a red LED turned on inside the device. If you do not see this light check whether your USB cable might be damaged, and try swapping out for a different power source.
+
+For support, bug reports, and feature requests, email [reubenson+support@gmail.com](mailto:reubenson+support@gmail.com?subject=Unda%20Maris%20Support).

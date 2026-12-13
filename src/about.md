@@ -1,6 +1,7 @@
 ---
 layout: project.njk
 title: Reuben Son
+seoTitle: About · Reuben Son
 subtitle: '<em>latin</em> son: <strong>sound</strong>, <em>korean</em> 손: <strong>hand</strong>'
 layoutType: two-column
 media: 'software, sound, sculpture (and sentences)'
@@ -37,10 +38,10 @@ Key themese and interests:
 
  -->
 
-In addition to my solo practice, I've assisted the artists Eli Keszler, James Hoff, and Glenn Jones for projects at The Whitney Museum of American Art, the MIT List Visual Arts Center, Eyebeam, and the London ICA, and the record labels PAN and Thrill Jockey.
+In addition to my solo practice, I've assisted the artists Eli Keszler, James Hoff, Char Jeré, and Glenn Jones for projects at The Whitney Museum of American Art, the MIT List Visual Arts Center, Eyebeam, Empty Gallery, and the London ICA, and the record labels PAN and Thrill Jockey.
 \
 \
-I'm currently working as a mobile app developer at Slate, and previously led engineering for The Strategist at New York Magazine and was a researcher at the Harvard-MIT Health Sciences and Technology.
+I'm currently working as a developer at [Slate](https://slate.com), and previously led engineering for The Strategist at New York Magazine and was a researcher at the Harvard-MIT Health Sciences and Technology.
 {.project-grid-item-4}
 
 <figure class="project-grid-item-2">

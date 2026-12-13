@@ -1,0 +1,33 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- llms.txt (https://llmstxt.org): a markdown summary of the site for LLMs.
+    Covers the same pages as the sitemap (the sections in _data/site.json
+    `indexedSections`): the artist bio, then the works and newsletter pages.
+    Nunjucks autoescapes here, so text values go through `safe`: this is
+    markdown. -#}
+{%- set bio %}{% include "resume/artist-bio.md" %}{% endset -%}
+# {{ site.name }}
+
+> {{ site.description | safe }}.
+
+{{ bio | llmsMarkdown(site.url) | safe }}
+
+## Works
+
+- [Works]({{ "/works/" | absUrl(site.url) }}): Index of works
+{% for project in collections.projects | indexable | inSections(site.indexedSections) -%}
+{%- set blurb = (project.data.description or project.data.tagline) | plainText -%}
+- [{{ project.data.title | plainText | safe }}]({{ project.url | absUrl(site.url) }}){% if project.data.year %} ({{ project.data.year }}){% endif %}{% if blurb %}: {{ blurb | safe }}{% endif %}
+{% endfor %}
+## Newsletter
+
+- [Newsletter]({{ "/newsletter/" | absUrl(site.url) }}): Sign up and past issues
+{% for issue in collections.newsletter | indexable | inSections(site.indexedSections) | reverse -%}
+- [{{ issue.data.title | plainText | safe }}]({{ issue.url | absUrl(site.url) }})
+{% endfor %}
+## Optional
+
+- [Sitemap]({{ "/sitemap.xml" | absUrl(site.url) }}): every page listed above
+- [Newsletter feed]({{ "/rss/" | absUrl(site.url) }}): Atom feed of newsletter issues

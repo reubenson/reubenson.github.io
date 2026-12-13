@@ -19,7 +19,3 @@ This document is being actively maintained, but is also formatted for ease of pr
 <!--## Updating the firmware
 
 New firmware installs from the browser: see [Updating the firmware](/unda-maris/update/).-->
-
-## Support
-
-For support, bug reports, and feature requests, email [reubenson+support@gmail.com](mailto:reubenson+support@gmail.com?subject=Unda%20Maris%20Support).

@@ -1,0 +1,32 @@
+{#- Shared <head> metadata for every layout. Layouts keep their own
+    stylesheets and scripts; this covers what search engines, link previews
+    and crawlers read. Page front matter that feeds it:
+      seoTitle     replaces the whole <title> (default "Title · Reuben Son")
+      description  meta/OG description (default: opening text of the page,
+                   unless descriptionFromContent is false)
+      socialImage  OG image, site-relative or absolute (default site.image);
+                   `ogImage` is accepted too
+      noindex      true keeps the page out of search and the sitemap
+      sitemap      false keeps an indexable page out of the sitemap/llms.txt
+    Site-wide defaults are in _data/site.json. -#}
+{%- set metaTitle = title | pageTitle(site.name, seoTitle) -%}
+{%- set metaDesc = description | metaDescription(content, site.description, descriptionFromContent !== false) -%}
+{%- set canonicalUrl = page.url | absUrl(site.url) -%}
+{%- set metaImage = (socialImage or ogImage or site.image) | absUrl(site.url) -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ metaTitle | escape }}</title>
+<meta name="description" content="{{ metaDesc | escape }}">
+<meta name="author" content="{{ site.name }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<link rel="canonical" href="{{ canonicalUrl }}">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ metaTitle | escape }}">
+<meta property="og:description" content="{{ metaDesc | escape }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:image" content="{{ metaImage }}">
+<meta name="twitter:card" content="summary_large_image">

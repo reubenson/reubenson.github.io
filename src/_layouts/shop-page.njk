@@ -1,24 +1,16 @@
 ---
 title: Shop Title
-description: Shop description
 ---
 {% from "shop-product-grid.njk" import productGrid %}
 {% from "image-sequence.njk" import imageSequence %}
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reuben Son | {{ title }}</title>
-    <meta name="description" content="{{ description }}">
-    <meta name="keywords" content="reuben son, ceramics, son ceramics">
+    {% include "head-meta.njk" %}
     {# <link rel="stylesheet" href="/bundle.css"> #}
     <link rel="stylesheet" href="/styles/main.css?v={{ buildId }}">
-    <link rel="icon" type="image/png" href="/favicon.png">
     {% include "open-font.njk" %}
     {% include "broider.njk" %}
-    {# <meta property="og:image" content="{{ socialImg }}"> #}
-    <meta property="og:image" content="https://reubenson.com/public/homepage-minimal.jpeg" />
     {% include "gtm.njk" %}
     <script async src="/public/js/shopify-init.js" defer></script>
     <script src="/public/js/image-sequence.js?v={{ buildId }}" defer></script>

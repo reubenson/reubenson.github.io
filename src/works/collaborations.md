@@ -1,7 +1,7 @@
 ---
 layout: project.njk
 title: Collaborations
-descriptions: Collaborations with other artists
+description: Collaborations with other artists
 media: software, sound, ceramics
 ---
 

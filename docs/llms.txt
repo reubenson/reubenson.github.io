@@ -1,0 +1,51 @@
+# Reuben Son
+
+> Reuben Son: software developer, sound artist, and ceramist based in New York City.
+
+I’m a Korean-American artist and technologist based in New York City, working primarily with software, sound, and ceramics. My recent and ongoing body of work engages what I call “**choreographies of listening**”, in which the act of listening situates the body within the larger environment around the work. This emphasis on listening considers the multimodal somatics of materiality and phenomenology within the medium of sculpture.
+
+My most recent work, "[Unda Maris](https://reubenson.com/works/unda-maris)", is an audio sculpture that distills my research in psychoacoustics and environmental perception into a consumer audio device. It concludes an informal trilogy of multimedia works, following “[Airs](https://reubenson.com/works/airs)” (2025) and “[Frog Chorus](https://reubenson.com/works/frog-chorus)” (2024), in which generative audio (non-fixed duration) is the primary medium for exploring the porousness between object and environment. In “[Frog Chorus](https://reubenson.com/works/frog-chorus)”, smartphones generate a self-evolving sound installation that folds machine listening into the broader environment. The poetry-sound collection “[Airs](https://reubenson.com/works/airs)”, emerged from my practice of plein air listening, and uses the wind as a force on both language and sound. And in "Unda Maris", the psychoacoustic phenomenon of binaural beating collapses the perceptual distinction between foreground and background and explores the oceanic archetype of sound as water by other means.
+
+My studio practice is essentially an experimental one. Informed by readings in poetry, philosophy, psychoanalysis, and the history of science, an originating idea or spark eventually may eventually find its form through the poetics of contingency.
+
+## Works
+
+- [Works](https://reubenson.com/works/): Index of works
+- [Unda Maris](https://reubenson.com/works/unda-maris/) (2026): Psychoacoustic audio sculpture & synthesizer
+- [Airs](https://reubenson.com/works/airs/) (2025): Poems accompanied by recordings of the wind
+- [After Orpheus](https://reubenson.com/works/after-orpheus/) (2025): Mixed media sound sculpture
+- [Psychosynthesis](https://reubenson.com/works/moon-udu/) (2025): Egg-shaped udu instrument made with the moon jar technique
+- [Allure of Inertia](https://reubenson.com/works/allure-of-inertia/) (2024): Radio broadcast on NTS
+- [Frog Chorus](https://reubenson.com/works/frog-chorus/) (2024): Summon a chorus of frogs from your phone
+- [Mixes for radio](https://reubenson.com/works/mixes-for-radio/) (2024): Audio broadcasts produced for NTS and WFMU
+- [Echea](https://reubenson.com/works/echea/) (2024): Ceramic sound sculpture w/ Eli Keszler
+- [Quiet Time](https://reubenson.com/works/quiet-time/) (2024): Essay and lecture at Naive Yearly 2024
+- [Surface Tension](https://reubenson.com/works/surface-tension/) (2024): Essay on surfaces for Are.na Annual
+- [MIDI Archive](https://reubenson.com/works/midi-archive/) (2023): Machine learning model and archive of music on the early web
+- [Meander](https://reubenson.com/works/meandering-printing/) (2023): 3D printed ceramics at Haystack Mountain School of Crafts
+- [Airports for Music](https://reubenson.com/works/airports-for-music/) (2023): Sound as fragrance
+- [Composing Through Listening](https://reubenson.com/works/composing-through-listening/) (2019): Radio broadcast for WFMU
+- [Weaving Music](https://reubenson.com/works/weaving/) (2019): Sound as a woven textile
+- [Untitled Ceramics](https://reubenson.com/works/ceramics/) (2019—): Objects in miniature
+- [Travel Vases](https://reubenson.com/works/travel-vases/) (2019 —): Pocket-sized ceramic vessels for vacation wildflowers
+- [Hobo UFO](https://reubenson.com/works/hobo-ufo/) (2016 — 2019): Audio-reactive Street View built for James Hoff
+- [QCVG](https://reubenson.com/works/qcvg/) (2015): Software & hardware for modular synthesizer
+- [Discography](https://reubenson.com/works/discography/) (2009): Published music
+- [Private Chronology](https://reubenson.com/works/private-chronology/) (2009 — 2015): DIY music label, distributed by Mimaroglu Music Sales
+- [Natural History](https://reubenson.com/works/natural-history/)
+- [Collaborations](https://reubenson.com/works/collaborations/): Collaborations with other artists
+- [Writing samples](https://reubenson.com/works/writing/)
+- [Travel Vase Gallery](https://reubenson.com/works/travel-vase-gallery/): Pocket-sized ceramic vessels for vacation wildflowers
+- [Reuben Son](https://reubenson.com/works/ceramics-onepage/): Wind as poetry, poetry as wind
+
+## Newsletter
+
+- [Newsletter](https://reubenson.com/newsletter/): Sign up and past issues
+- [Reuben Son | Newsletter 03](https://reubenson.com/newsletter/03/)
+- [Reuben Son | Newsletter 02](https://reubenson.com/newsletter/02/)
+- [Reuben Son | Newsletter 01](https://reubenson.com/newsletter/01/)
+
+## Optional
+
+- [Sitemap](https://reubenson.com/sitemap.xml): every page listed above
+- [Newsletter feed](https://reubenson.com/rss/): Atom feed of newsletter issues

@@ -1,0 +1,10 @@
+{
+  "name": "Reuben Son",
+  "url": "https://reubenson.com",
+  "description": "Reuben Son: software developer, sound artist, and ceramist based in New York City",
+  "image": "/public/homepage-minimal.jpeg",
+  "indexedSections": [
+    "/works/",
+    "/newsletter/"
+  ]
+}

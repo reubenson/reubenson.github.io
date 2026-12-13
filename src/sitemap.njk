@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Indexable pages (see the `indexable` filter in .eleventy.js) in the
+    sections listed in _data/site.json `indexedSections`; one-off pages (moto,
+    demos, ...) are left out on purpose. llms.txt covers the same sections.
+    Within a section, keep a page out with `noindex: true` or `sitemap: false`
+    in its front matter. -#}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all | indexable | inSections(site.indexedSections) %}
+  <url>
+    <loc>{{ item.url | absUrl(site.url) }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

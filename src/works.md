@@ -1,7 +1,7 @@
 ---
 layout: project.njk
 title: Works
-description:
+description: Selected works by Reuben Son across sound, software, ceramics, and writing
 hideSeeMore: true
 noGrid: true
 hideMeta: true

@@ -5,20 +5,10 @@ title: Project Title
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
-    <meta name="description" content="{{ description }}">
-    <meta name="keywords" content="reuben son, nyc, software engineer, private chronology, electronic music, ceramics">
+    {% include "head-meta.njk" %}
     <link rel="stylesheet" href="/styles/main.css">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <meta property="og:title" content="{{ title }}" />
-    <meta property="og:description" content="{{ description }}" />
     {# <link rel="preload" as="image" href="/public/pocket-vase.jpg"> #}
     {# <link rel="preload" as="image" href="/public/html-review/santa-ana-winds.jpg"> #}
-    {# <meta property="og:image" content="https://reubenson.com/public/card_july2024.jpg"> #}
-    <meta property="og:image" content="https://reubenson.com/public/homepage-minimal.jpeg" />
-    <meta property="og:type" content="website" />
     {% include "open-font.njk" %}
     {% include "broider.njk" %}
     {% include "gtm.njk" %}
