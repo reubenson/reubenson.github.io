@@ -1,7 +1,8 @@
 ---
 layout: project.njk
-title: Unda Maris Guide
-description: Unda Maris | psychoacoustic audio sculpture
+title: Unda Maris Users Guide
+description: The users guide to Unda Maris (print to PDF for your own copy)
+url: https://studioultramarine.metalabel.com/unda-maris
 meta:
   - label: Firmware updates
     value: (coming soon)
@@ -9,10 +10,6 @@ selected: false
 hideSeeMore: true
 noGrid: true
 ---
-
-**This is a guide to [_Unda Maris_](https://studioultramarine.metalabel.com/unda-maris) by Reuben Son.**
-
-This document is being actively maintained, but is also formatted for ease of printing to paper or PDF.
 
 {% include "unda-maris/quickstart.md" %}
 
